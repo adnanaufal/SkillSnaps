@@ -1,0 +1,102 @@
+@using SkillSnaps.Client.Services
+@inject ToastService ToastService
+@implements IDisposable
+
+@if (isVisible)
+{
+    <div class="toast-container @levelClass" @onclick="Hide">
+        <span class="toast-icon">@icon</span>
+        <span class="toast-message">@message</span>
+        <span class="toast-close">✕</span>
+    </div>
+}
+
+@code {
+    private bool isVisible;
+    private string message = "";
+    private string levelClass = "";
+    private string icon = "";
+    private System.Timers.Timer? timer;
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnShow += ShowToast;
+    }
+
+    private void ShowToast(string msg, ToastLevel level)
+    {
+        message = msg;
+        levelClass = level switch
+        {
+            ToastLevel.Success => "toast-success",
+            ToastLevel.Error => "toast-error",
+            ToastLevel.Warning => "toast-warning",
+            _ => "toast-info"
+        };
+        icon = level switch
+        {
+            ToastLevel.Success => "✓",
+            ToastLevel.Error => "✕",
+            ToastLevel.Warning => "⚠",
+            _ => "ℹ"
+        };
+        isVisible = true;
+        InvokeAsync(StateHasChanged);
+
+        timer?.Dispose();
+        timer = new System.Timers.Timer(4000);
+        timer.Elapsed += (_, _) =>
+        {
+            isVisible = false;
+            InvokeAsync(StateHasChanged);
+            timer?.Dispose();
+        };
+        timer.AutoReset = false;
+        timer.Start();
+    }
+
+    private void Hide()
+    {
+        isVisible = false;
+        timer?.Dispose();
+    }
+
+    public void Dispose()
+    {
+        ToastService.OnShow -= ShowToast;
+        timer?.Dispose();
+    }
+}
+
+<style>
+    .toast-container {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        padding: 0.9rem 1.5rem;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 1rem;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        cursor: pointer;
+        animation: toast-slide-in 0.35s ease;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+        backdrop-filter: blur(8px);
+        max-width: 400px;
+    }
+    .toast-success { background: linear-gradient(135deg, #1b5e20, #2e7d32); }
+    .toast-error { background: linear-gradient(135deg, #b71c1c, #c62828); }
+    .toast-warning { background: linear-gradient(135deg, #e65100, #f57c00); }
+    .toast-info { background: linear-gradient(135deg, #0d47a1, #1565c0); }
+    .toast-icon { font-size: 1.3rem; font-weight: bold; }
+    .toast-close { margin-left: auto; opacity: 0.7; font-size: 0.9rem; }
+    .toast-close:hover { opacity: 1; }
+
+    @@keyframes toast-slide-in {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+</style>

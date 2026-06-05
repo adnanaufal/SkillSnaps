@@ -1,0 +1,142 @@
+/* SkillSnaps.Client/wwwroot/css/app.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Dark Mode Palette */
+    --bg-dark: #0f0f13;
+    --bg-darker: #09090b;
+    --card-bg: #16161a;
+    --card-hover: #1e1e24;
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --accent: #7c3aed;
+    --accent-hover: #6d28d9;
+    --border-color: #27272a;
+    --input-bg: #18181b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --btn-bg: #27272a;
+    --btn-hover: #3f3f46;
+}
+
+html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 0;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #9353d3;
+    text-decoration: underline;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Base Buttons */
+.btn-primary {
+    color: #fff;
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.content {
+    padding-top: 1.5rem;
+}
+
+/* Forms */
+input, textarea, select {
+    font-family: inherit;
+}
+
+/* Blazor Error UI */
+#blazor-error-ui {
+    background: var(--danger);
+    color: white;
+    bottom: 0;
+    box-shadow: 0 -1px 12px rgba(239, 68, 68, 0.4);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.8rem 1.5rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    font-weight: 500;
+}
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 1.5rem;
+    top: 0.8rem;
+    font-size: 1.2rem;
+}
+#blazor-error-ui a.reload {
+    color: white;
+    text-decoration: underline;
+    margin-left: 0.5rem;
+    font-weight: bold;
+}
+
+/* Blazor Loading Progress */
+.loading-progress {
+    position: relative;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    margin: 20vh auto 1rem auto;
+}
+.loading-progress circle {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 0.6rem;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+}
+.loading-progress circle:last-child {
+    stroke: var(--accent);
+    stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+    transition: stroke-dasharray 0.05s ease-in-out;
+}
+.loading-progress-text {
+    position: absolute;
+    text-align: center;
+    font-weight: 600;
+    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+    color: var(--text-primary);
+}
+.loading-progress-text:after {
+    content: var(--blazor-load-percentage-text, "Loading");
+}

@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: skillsnaps_db
+    environment:
+      POSTGRES_USER: ${DB_USER:-skillsnaps}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-skillsnaps123}
+      POSTGRES_DB: ${DB_NAME:-skillsnaps}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: SKillSnaps.Api/Dockerfile
+    container_name: skillsnaps_api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - CONNECTION_STRING=Host=db;Port=5432;Database=${DB_NAME:-skillsnaps};Username=${DB_USER:-skillsnaps};Password=${DB_PASSWORD:-skillsnaps123}
+      - JWT_KEY=${JWT_KEY}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@skillsnap.com}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin123!}
+      - ALLOWED_ORIGINS=http://localhost:5037
+    ports:
+      - "7259:8080"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  client:
+    build:
+      context: .
+      dockerfile: SkillSnaps.Client/Dockerfile
+    container_name: skillsnaps_client
+    ports:
+      - "5037:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db-data:

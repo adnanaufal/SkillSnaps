@@ -1,0 +1,68 @@
+
+@using SkillSnaps.Shared.Models
+@using SkillSnaps.Client.Services
+@inject SkillService SkillService
+
+<h3>Skills</h3>
+
+
+@if (skills == null)
+{
+    <p>Loading...</p>
+}
+else if (!skills.Any())
+{
+    <div class="skill-placeholder">
+        <img src="/images/skill-placeholder.png" alt="No skills" style="width:60px;opacity:0.5;margin-bottom:0.5rem;" />
+        <div>No skills found.<br /><span style="color:#888;font-size:0.95rem;">Add your first skill to get started!</span></div>
+    </div>
+}
+else
+{
+    <ul class="skill-list">
+        @foreach (var skill in skills)
+        {
+            <li class="skill-card">@skill.Name <span class="skill-level">(@skill.Level)</span></li>
+        }
+    </ul>
+}
+
+<style>
+    .skill-list {
+        list-style: none;
+        padding: 0;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    .skill-card {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        padding: 0.7rem 1rem;
+        margin-bottom: 0.7rem;
+        font-size: 1.08rem;
+        color: #333;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .skill-level {
+        color: #888;
+        font-size: 0.98rem;
+    }
+    .skill-placeholder {
+        text-align: center;
+        color: #888;
+        padding: 2rem 0 1rem 0;
+        font-size: 1.1rem;
+    }
+</style>
+
+@code {
+    private List<Skill>? skills;
+
+    protected override async Task OnInitializedAsync()
+    {
+        skills = await SkillService.GetSkillsAsync();
+    }
+}

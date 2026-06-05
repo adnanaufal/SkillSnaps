@@ -1,0 +1,67 @@
+# SkillSnap
+
+SkillSnap is a full-stack web application designed to showcase developer portfolios with clarity, modularity, and emotional resonance. Authenticated users can manage their personal profiles, projects, and skills, while administrators have elevated access to curate and maintain the platform.
+
+Built with ASP.NET Core, Blazor, EF Core, and Identity, SkillSnap blends secure identity management with expressive UI flows, enabling developers to present their work in a structured, performance-optimized environment.
+
+---
+
+## 🚀 Features
+
+### 🛠️ CRUD Operations
+- **Projects**: Add, edit, delete, and view projects linked to a user's portfolio.
+- **Skills**: Manage technical skills with proficiency levels.
+- **PortfolioUser**: Automatically linked to Identity users for seamless data ownership.
+
+### 🔐 Security
+- ASP.NET Identity for registration, login, password hashing, and role-based authorization.
+- JWT authentication with embedded role claims.
+- Admin-only endpoints protected via `[Authorize(Roles = "Admin")]`.
+
+### ⚡ Performance
+- In-memory caching for project listings (10-minute expiration).
+- Stopwatch profiling and cache hit/miss logging for performance diagnostics.
+
+### 🧠 State Management
+- `UserSessionService` stores IdentityUserId, PortfolioUserId, and role in Blazor client memory.
+- Role-aware UI rendering and scoped session logic for secure project creation.
+
+---
+
+## 🧪 Development Process
+
+SkillSnap was developed iteratively with the support of Microsoft Copilot, which provided:
+- Step-by-step debugging of EF Core migration and Identity integration
+- Architectural guidance for linking Identity users to domain models
+- Refactoring support for Blazor components and session persistence
+- Annotated fixes and performance profiling strategies
+
+Copilot helped maintain clarity and emotional resonance throughout the build, especially during moments of architectural drift or technical frustration.
+
+---
+
+## 🧩 Known Issues
+
+- `PortfolioUser` is not auto-created for newly registered users (only seeded admin).
+- Blazor UI does not yet display validation errors for failed project creation.
+- JWT token is not decoded client-side — role checks rely on explicit response payload.
+
+---
+
+## 🌱 Future Improvements
+
+- Auto-create `PortfolioUser` on first login for all users
+- Add image upload support for profile and project visuals
+- Implement toast notifications for success/error feedback
+- Introduce pagination and search for project listings
+- Extend role system to support moderators or reviewers
+
+---
+
+## 🧰 Tech Stack
+
+- **Frontend**: Blazor WebAssembly
+- **Backend**: ASP.NET Core Web API
+- **Auth**: ASP.NET Identity + JWT
+- **Database**: SQLite + EF Core
+- **Caching**: IMemoryCache

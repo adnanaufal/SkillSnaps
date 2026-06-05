@@ -1,0 +1,87 @@
+/* SkillSnaps.Client/Layout/NavMenu.razor.css */
+
+.navbar-toggler {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
+}
+
+.top-row {
+    height: 4.5rem;
+    background-color: transparent;
+    align-items: center;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 1rem;
+}
+
+.brand-icon {
+    font-size: 1.6rem;
+}
+
+.nav-scrollable {
+    display: none;
+}
+
+.nav-item {
+    font-size: 1.05rem;
+    padding-bottom: 0.5rem;
+}
+
+.nav-item:first-of-type {
+    padding-top: 1rem;
+}
+
+.nav-item:last-of-type {
+    padding-bottom: 1rem;
+}
+
+.nav-item ::deep .nav-link {
+    color: var(--text-secondary);
+    border-radius: 8px;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    line-height: 3rem;
+    padding: 0 1.2rem;
+    margin: 0.2rem 0;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-item ::deep .nav-link:hover {
+    background-color: var(--btn-hover);
+    color: var(--text-primary);
+}
+
+.nav-item ::deep .nav-link.active {
+    background-color: rgba(124, 58, 237, 0.15);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.nav-item ::deep .nav-link .bi {
+    width: 2rem;
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+@media (min-width: 641px) {
+    .navbar-toggler {
+        display: none;
+    }
+
+    .nav-scrollable {
+        /* Allow scroll when items don't fit */
+        height: calc(100vh - 4.5rem);
+        display: block;
+        overflow-y: auto;
+    }
+}

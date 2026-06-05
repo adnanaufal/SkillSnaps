@@ -1,0 +1,50 @@
+@using SkillSnaps.Client.Services
+@using SkillSnaps.Client.Components
+@inherits LayoutComponentBase
+@inject AuthService AuthService
+@inject UserSessionService Session
+@inject NavigationManager Nav
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            @if (!string.IsNullOrEmpty(Session.UserId))
+            {
+                <span class="user-badge">@(Session.Role ?? "User")</span>
+                <button class="btn-logout" @onclick="Logout">Logout</button>
+            }
+            else
+            {
+                <a href="/login" class="nav-top-link">Sign In</a>
+            }
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<Toast />
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await AuthService.InitializeAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async Task Logout()
+    {
+        await AuthService.LogoutAsync();
+        Session.ClearSession();
+        Nav.NavigateTo("/login");
+    }
+}
